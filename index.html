@@ -106,6 +106,9 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--sf);max-width:none;m
 @media(min-width:900px){.rw>button:first-child{padding:12px 0}.ntw .hb{right:-14px}}
 @media(max-width:374px){.tk{--tc:92px}.tk>div{padding-left:16px}}
 @media(min-width:900px){.ov2 .hw{display:none!important}}
+/* 위치 단추 */
+#to[popover]{display:block;top:auto;right:auto;margin:0;border:0;overflow:visible;height:auto}
+.gb{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.gb .b{width:100%;padding-inline:8px;white-space:nowrap}
 /* 별점과 댓글 */
 .rt{display:block;font-size:14px;line-height:1.5;font-weight:600;color:var(--ink)!important}.rt:empty{display:none!important}.tk.bo .rt{color:#14110f!important}.rj{font-weight:600}
 .rv{margin-top:34px;scroll-margin-top:12px;cursor:default;user-select:text;-webkit-user-select:text}.rv h4{margin:0;font:600 20px/1.4 var(--ser);letter-spacing:-.045em;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -209,7 +212,7 @@ st='live';if(QU[k]===e){RM={...RM,[k]:e};delete QU[k];keep()}}}finally{busy=fals
 const act=f=>{if(who)return f();pend=f;$('wd').showModal()};
 const iam=w=>{if(!ME[w])return;if(who!=w&&!pend)IX={};who=w;ls('rmn-who',w);if($('wd').open)$('wd').close();const f=pend;pend=null;draw();if(f)f();else if(cur=='pick')deck()};
 $('wd').addEventListener('close',()=>{if(!who)pend=null});
-let tt=0;const toast=m=>{$('to').textContent=m;$('to').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('to').classList.remove('on'),2800)};
+let tt=0;const toast=m=>{const e=$('to');e.textContent=m;try{e.popover='manual';if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}catch(x){}e.offsetWidth;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('to').classList.remove('on'),2800)};
 
 /* 찜 */
 const HV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.200S3.700 15.300 3.700 9.300A4.400 4.400 0 0 1 12 7.100a4.400 4.400 0 0 1 8.300 2.200c0 6-8.300 10.900-8.300 10.900Z"/></svg>';
@@ -332,7 +335,7 @@ const km=x=>{const p=MP.shops[x.i];return Math.hypot(p[0]-LOC.p[0],p[1]-LOC.p[1]
 const rank=()=>{const t=tm8();return S.map(x=>{const k=km(x),r=opn(x,t);let c=Math.min(k*15.6,12+k*5.5)+(x.e<0?8:0)+(x.r?0:4);c+=r.o?(r.l<30?300:0):r.w<=60?r.w:400+r.w/8;if(x.bk)c+=600;if(both(x.i))c-=12;return{x,k,r,c}}).sort((a,b)=>a.c-b.c)};
 const LN=()=>LOC.n+(/공항|터미널|위치|구치$/.test(LOC.n)?'':'역');
 const near=()=>{const R=rank(),z=R[0],x=z.x,far1=z.k;
-$('nr').innerHTML=`<div class="nq"><button data-sp="1"><span>${LN()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span>${z.r.o?TL[TM0]+(TM0=='now'?'':'에')+' 추천하는 집':'다음에 여는 추천 집'}</span></div><div class="ntw"><button class="nt" data-in="${x.i}"><span><b>${x.n}</b><span class="h">${x.g}</span><span class="s">${far(far1)}<i>, ${say(z.r)}</i></span>${rt(x.i)}${hw(x.i)}</span><img src="s-${x.p}.webp" alt="${x.c}" width="104" height="104"></button>${hb(x.i)}</div>${SET?'':'<button class="b o" data-sp="1">지금 있는 역 고르기</button>'}`;
+$('nr').innerHTML=`<div class="nq"><button data-sp="1"><span>${LN()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span>${z.r.o?TL[TM0]+(TM0=='now'?'':'에')+' 추천하는 집':'다음에 여는 추천 집'}</span></div><div class="ntw"><button class="nt" data-in="${x.i}"><span><b>${x.n}</b><span class="h">${x.g}</span><span class="s">${far(far1)}<i>, ${say(z.r)}</i></span>${rt(x.i)}${hw(x.i)}</span><img src="s-${x.p}.webp" alt="${x.c}" width="104" height="104"></button>${hb(x.i)}</div>${SET?'':GEO?'<div class="gb"><button class="b" data-geo="1">현재 위치로 찾기</button><button class="b o" data-sp="1">역 고르기</button></div>':'<button class="b o" data-sp="1">지금 있는 역 고르기</button>'}`;
 const L=S.filter(y=>y!=x).map(y=>({x:y,k:km(y),r:opn(y,tm8())})).sort((a,b)=>a.k-b.k).slice(0,6);
 $('nls').innerHTML=`<div class="nh"><h2>${LN()}에서 가까운 다른 집</h2><button class="lk" data-sp="1">역 바꾸기</button></div><div class="ts" role="group" aria-label="시간">${Object.entries(TL).map(([k,v])=>`<button data-tm="${k}" aria-pressed="${k==TM0}">${v}</button>`).join('')}</div><div class="nl2">${L.map(({x,k,r})=>`<div class="rw"><button data-in="${x.i}"><img src="s-${x.p}.webp" alt="" loading="lazy" width="86" height="86"><span><b>${x.n}</b><small>${x.k}, <span class="fw">${far(k)}</span></small><small>${x.bk?'예약제':say(r).replace(/<\/?b>/g,'')}</small>${rt(x.i)}${hw(x.i)}</span></button>${hb(x.i)}</div>`).join('')}</div><p class="any">야마노테선 서른 역에서 가장 가까운 집까지는 평균 직선 2.4km, 가장 먼 다마치역도 5.4km다.</p>`};
 const setL=l=>{LOC=l;SET=true;if(l.n!='현재 위치')ls('rmn-loc',JSON.stringify(l.n));if($('sp').open)$('sp').close();near();if(cur=='map'){mapp();toast(`${LN()} 기준으로 거리를 다시 셌습니다.`)}[m0,m1].forEach(m=>{if(m&&m.v){m.marks();m.settle(m.v);m.paint()}})};
@@ -346,7 +349,7 @@ else if(LP>=0){const l=LINE[LP];h=`<button data-ln="-1" class="bk2"><span><svg c
 else{h=(GEO?'<button data-geo="1"><span>현재 위치로 찾기</span></button>':'')+`<div class="qk">${QK.map(n=>`<button data-st="${n}">${n}</button>`).join('')}</div>`;let g='';LINE.forEach((l,i)=>{if(l[0]!=g){g=l[0];h+=`<h3>${g}</h3>`}h+=lno(l,i)})}
 $('spr').innerHTML=h;$('spr').scrollTop=0};
 /* 위치 권한을 주는 곳(일반 웹 주소)에서 열면 실제 위치를 쓴다. 클로드 안에서는 막혀 있어 역으로 고른다 */
-const geo=q=>new Promise(r=>{try{navigator.geolocation.getCurrentPosition(p=>{const c=p.coords,l={n:'현재 위치',p:[(c.longitude-139.43)*11132*Math.cos(35.65*Math.PI/180),(35.785-c.latitude)*11132]};const d=Math.hypot(l.p[0]-3047,l.p[1]-1154)/100;if(d<60)setL(l);else if(!q)toast('도쿄에 도착하면 현재 위치로 찾을 수 있습니다.');r(1)},()=>r(0),{timeout:8000,maximumAge:120000})}catch(e){r(0)}});
+const geo=q=>new Promise(r=>{try{navigator.geolocation.getCurrentPosition(p=>{const c=p.coords,l={n:'현재 위치',p:[(c.longitude-139.43)*11132*Math.cos(35.65*Math.PI/180),(35.785-c.latitude)*11132]};const d=Math.hypot(l.p[0]-3047,l.p[1]-1154)/100;if(d<60)setL(l);else if(!q)toast('도쿄에 도착하면 현재 위치로 찾을 수 있습니다.');r(1)},e=>{if(!q){if(/KAKAOTALK/i.test(navigator.userAgent)){toast('카카오톡 안에서는 위치를 읽지 못해 기본 브라우저로 엽니다.');setTimeout(()=>location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(link()),1200)}else toast(e.code==1?'위치 권한이 꺼져 있습니다. 브라우저의 사이트 설정에서 위치를 허용해 주세요.':'현재 위치를 찾지 못했습니다. 역을 골라 주세요.')}r(0)},{timeout:q?8000:15000,maximumAge:120000})}catch(e){r(0)}});
 try{const f=document.permissionsPolicy||document.featurePolicy;GEO=!!navigator.geolocation&&window.top===window&&(!f||f.allowsFeature('geolocation'))}catch(e){GEO=false}
 
 /* 첫 화면 */
@@ -376,7 +379,7 @@ document.addEventListener('keydown',e=>{if(cur!='pick'||document.querySelector('
 document.addEventListener('click',async e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();return nav(a.getAttribute('href').slice(1))}
 const b=e.target.closest('button');if(!b)return;const s=b.dataset;
 if(s.w)iam(s.w);else if(s.who)$('wd').showModal();else if(s.go)nav(s.go);
-else if(s.sr){const[w,i,n]=s.sr.split('-');setS(w,+i,+n)}else if(s.cd){if(b.dataset.ok){const e=ent(s.cd);if(e)putk(s.cd,{...e,v:0});toast('댓글을 지웠습니다.')}else{b.dataset.ok=1;b.textContent='정말 지우기'}}else if(s.rj){const v=b.closest('.bd').querySelector('.rv');v.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}else if(s.lv){LV=s.lv;tix();$('lvs').querySelector(`[data-lv="${LV}"]`).focus({preventScroll:true})}else if(s.ln){LP=+s.ln;spl()}else if(s.sp){$('spq').value='';LP=-1;spl();$('sp').showModal();if(pc())$('spq').focus();else document.activeElement?.blur()}else if(s.st)setL(stn(s.st));else if(s.geo)geo();else if(s.tm){TM0=s.tm;near();$('nls').querySelector(`[data-tm="${TM0}"]`).focus({preventScroll:true})}
+else if(s.sr){const[w,i,n]=s.sr.split('-');setS(w,+i,+n)}else if(s.cd){if(b.dataset.ok){const e=ent(s.cd);if(e)putk(s.cd,{...e,v:0});toast('댓글을 지웠습니다.')}else{b.dataset.ok=1;b.textContent='정말 지우기'}}else if(s.rj){const v=b.closest('.bd').querySelector('.rv');v.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}else if(s.lv){LV=s.lv;tix();$('lvs').querySelector(`[data-lv="${LV}"]`).focus({preventScroll:true})}else if(s.ln){LP=+s.ln;spl()}else if(s.sp){$('spq').value='';LP=-1;spl();$('sp').showModal();if(pc())$('spq').focus();else document.activeElement?.blur()}else if(s.st)setL(stn(s.st));else if(s.geo){const o=b.innerHTML;b.disabled=true;b.textContent='위치 찾는 중';geo().then(()=>{if(b.isConnected){b.disabled=false;b.innerHTML=o}})}else if(s.tm){TM0=s.tm;near();$('nls').querySelector(`[data-tm="${TM0}"]`).focus({preventScroll:true})}
 else if(s.f){F=s.f;delete IX[F];deck();const c=$('fl'),z=c.querySelector('[aria-pressed=true]');c.scrollLeft=z.offsetLeft-c.clientWidth/2+z.offsetWidth/2}
 else if(s.bw){F=s.bw;delete IX[F];nav('pick');const c=$('fl'),z=c.querySelector('[aria-pressed=true]');c.scrollLeft=z.offsetLeft-c.clientWidth/2+z.offsetWidth/2}
 else if(s.re){IX[F]=0;deck()}
